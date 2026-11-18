@@ -4,6 +4,8 @@
 
 """Base class for customizable actions on requests."""
 
+from flask import current_app
+
 from ..errors import NoSuchActionError
 from ..proxies import current_events_service
 from .event_types import LogEventType
@@ -23,6 +25,9 @@ class RequestAction:
 
     log_event = True
     """Define if the action should be logged through a `LogEventType`."""
+
+    comment_required = False
+    """Define if the action can only be executed with a non-blank comment."""
 
     def __init__(self, request):
         """Constructor."""
@@ -131,6 +136,11 @@ class DeclineAction(RequestAction):
 
     status_from = ["submitted"]
     status_to = "declined"
+
+    @property
+    def comment_required(self):
+        """Require a comment, as set by ``REQUESTS_DECLINE_COMMENT_REQUIRED``."""
+        return current_app.config.get("REQUESTS_DECLINE_COMMENT_REQUIRED", False)
 
 
 class CancelAction(RequestAction):
