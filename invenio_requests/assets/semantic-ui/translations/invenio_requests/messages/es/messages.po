@@ -1,19 +1,18 @@
-# 
 # Translators:
-# Alizee Pace <alizee.pace@gmail.com>, 2023
 # Zacharias Zacharodimos <zacharias.zacharodimos@cern.ch>, 2024
-# Tibor Simko <tibor.simko@cern.ch>, 2024
 # Ignacio Estevo, 2024
-# Jesús Martín <jesusmartin@sallep.net>, 2025
+# Alizee Pace <alizee.pace@gmail.com>, 2026
+# Tibor Simko <tibor.simko@cern.ch>, 2026
+# Jesús Martín <jesusmartin@sallep.net>, 2026
 # 
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2025-07-08T19:57:28.912Z\n"
+"POT-Creation-Date: 2026-07-07T11:13:08.464Z\n"
 "PO-Revision-Date: 2022-02-18 11:12+0000\n"
-"Last-Translator: Jesús Martín <jesusmartin@sallep.net>, 2025\n"
+"Last-Translator: Jesús Martín <jesusmartin@sallep.net>, 2026\n"
 "Language-Team: Spanish (https://app.transifex.com/inveniosoftware/teams/23537/es/)\n"
-"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: es\n"
 "Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n != 0 && n % 1000000 == 0 ? 1 : 2;\n"
@@ -53,10 +52,10 @@ msgid "Delete"
 msgstr "Suprimir"
 
 msgid "Shared with me"
-msgstr ""
+msgstr "Compartido conmigo"
 
 msgid "My requests"
-msgstr ""
+msgstr "Mis peticiones"
 
 msgid "Submitted"
 msgstr "Enviado"
@@ -98,7 +97,7 @@ msgid "Subcommunity"
 msgstr "Sub-comunidad"
 
 msgid "Subcommunity invitation"
-msgstr ""
+msgstr "Invitación a la subcomunidad"
 
 msgid "Membership request"
 msgstr "Solicitud de membresía"
@@ -110,13 +109,10 @@ msgid "{{action}} request"
 msgstr "{{action}} solicitud"
 
 msgid "Anonymous user"
-msgstr "Usuario anonimo"
+msgstr "Usuario anónimo"
 
 msgid "Email"
 msgstr "Email"
-
-msgid "Group"
-msgstr "Grupo"
 
 msgid "Creator"
 msgstr "Creador"
@@ -216,3 +212,132 @@ msgstr "comentado {{commentTime}}"
 
 msgid "Edited"
 msgstr "Editado"
+
+msgid "Accept and delete"
+msgstr "Aceptar y eliminar"
+
+msgid "Show less"
+msgstr "Mostrar menos"
+
+msgid "Show more"
+msgstr "Mostrar más"
+
+msgid "Comment was deleted."
+msgstr "El comentario fue eliminado."
+
+msgid "Quote reply"
+msgstr "Citar respuesta"
+
+msgid "Record deletion"
+msgstr "Eliminación de registros"
+
+msgid "File modification"
+msgstr "Modificación de archivos"
+
+msgid "Quota increase"
+msgstr "Aumento de cuota"
+
+msgid "create"
+msgstr "crear"
+
+msgid "submit"
+msgstr "enviar"
+
+msgid "delete"
+msgstr "suprimir"
+
+msgid "accept"
+msgstr "aceptar"
+
+msgid "decline"
+msgstr "rechazar"
+
+msgid "cancel"
+msgstr "cancelar"
+
+msgid "expire"
+msgstr "caducar"
+
+msgid ""
+"Locking the conversation will disallow users with access to add/update "
+"comments."
+msgstr ""
+"Bloquear la conversación impedirá que los usuarios con acceso puedan añadir "
+"o actualizar comentarios."
+
+msgid ""
+"Unlocking the conversation will allow users with access to add/update "
+"comments."
+msgstr ""
+"Desbloquear la conversación permitirá a los usuarios con acceso añadir o "
+"actualizar comentarios."
+
+msgid "People"
+msgstr "Personas"
+
+msgid "Groups"
+msgstr "Grupos"
+
+msgid "Search for user"
+msgstr "Buscar usuario"
+
+msgid "Search for groups"
+msgstr "Buscar grupos"
+
+msgid "No reviewers selected"
+msgstr "No se han seleccionado revisores"
+
+msgid "Reviewers"
+msgstr "Revisores"
+
+msgid "Load more ({{count}} remaining)"
+msgid_plural "Load more ({{count}} remaining)"
+msgstr[0] "Cargar más ({{count}} restante)"
+msgstr[1] "Cargar más ({{count}} restantes)"
+msgstr[2] "Cargar más ({{count}} restantes)"
+
+msgid "{{remaining}} older comments"
+msgstr "{{remaining}} comentarios antiguos"
+
+msgid "Loading..."
+msgstr "Cargando..."
+
+msgid "Load more..."
+msgstr "Cargar más..."
+
+msgid "Replies"
+msgstr "Respuestas"
+
+msgid "Write a reply"
+msgstr "Escribe una respuesta"
+
+msgid "Reply"
+msgstr "Contestar"
+
+msgid "Adding or editing comments is now locked."
+msgstr "La opción de añadir o editar comentarios está bloqueada."
+
+msgid "We couldn't find the reply you were looking for."
+msgstr "No pudimos encontrar la respuesta que buscaba."
+
+msgid "updated reviewers"
+msgstr "Revisores actualizados"
+
+msgid "locked this conversation"
+msgstr "bloquear esta conversación"
+
+msgid "unlocked this conversation"
+msgstr "desbloquear esta conversación"
+
+msgid "Copy link"
+msgstr "Copiar enlace"
+
+msgid "We couldn't find the comment you were looking for."
+msgstr "No pudimos encontrar el comentario que buscaba."
+
+msgid "{{linkName}} links are undefined. Please refresh the page."
+msgstr ""
+"Los enlaces {{linkName}} no están definidos. Por favor, actualice la página."
+
+msgid "{{linkName}} link missing from resource."
+msgstr "Falta el enlace {{linkName}} en el recurso."
