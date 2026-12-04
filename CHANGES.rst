@@ -8,6 +8,14 @@
 Changes
 =======
 
+Version v16.2.0 (released 2026-12-04)
+
+- build: bump minimum required python version to 3.11
+- ci: switch to tests-rdm-python bc module is rdm-specific
+- feat(mail): jinja user name helper method (this will be used in many other repos)
+- fix(mail): generic notification instead of created_by dict
+- fix(mail): display full name instead of username on request comments
+
 Version v16.1.0 (released 2026-11-10)
 
 - feat(reviewers): add help text for clarification
