@@ -9,9 +9,12 @@ from ..errors import ChildrenNotSupportedError
 def validate_children_allowed(event):
     """Validate that an event type allows children before setting parent_id.
 
-    :param event: The RequestEvent instance to validate.
-    :raises ChildrenNotSupportedError: If the event type doesn't support children
-                                       but has a parent_id set.
+    Args:
+        event: The RequestEvent instance to validate.
+
+    Raises:
+        ChildrenNotSupportedError: If the event type doesn't support children
+            but has a parent_id set.
     """
     if event.parent_id is not None:
         # Check if event type supports children

@@ -34,9 +34,10 @@ from ..schemas import RequestEventSchema
 def _expand_files_for_projections(projections, request, identity):
     """Expand file details for multiple projections in a single batch query.
 
-    :param projections: List of projection dictionaries
-    :param request: The request object for context
-    :param identity: The identity for link generation
+    Args:
+        projections: List of projection dictionaries
+        request: The request object for context
+        identity: The identity for link generation
     """
     if not projections or not request:
         return
@@ -180,7 +181,8 @@ class RequestEventList(RecordList):
     def _expand_children_fields(self, hits):
         """Apply field expansion to children arrays in hits.
 
-        :param hits: List of hit dictionaries that may contain children arrays
+        Args:
+            hits: List of hit dictionaries that may contain children arrays
         """
         # Collect all children from all hits
         all_children = []
@@ -200,7 +202,8 @@ class RequestEventList(RecordList):
     def _batch_expand_file_details(self, hits):
         """Batch expand file details for all hits in a single database query.
 
-        :param hits: List of hit dictionaries that may contain payload.files
+        Args:
+            hits: List of hit dictionaries that may contain payload.files
         """
         # Collect all projections (parents and children)
         all_projections = []

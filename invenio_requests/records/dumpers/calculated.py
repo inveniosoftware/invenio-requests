@@ -12,8 +12,9 @@ class CalculatedFieldDumperExt(SearchDumperExt):
     def __init__(self, field, prop=None):
         """Constructor.
 
-        :param field: Field into which to dump the property value.
-        :param prop: Property whose value to dump.
+        Args:
+            field: Field into which to dump the property value.
+            prop: Property whose value to dump.
         """
         super().__init__()
         self.field = field

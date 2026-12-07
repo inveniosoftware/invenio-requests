@@ -23,21 +23,21 @@ check_allowed_creators = partial(
     lambda r: r.type.creator_can_be_none,
     lambda r: r.type.allowed_creator_ref_types,
 )
-"""Check function specific for the ``created_by`` field of requests."""
+"""Check function specific for the `created_by` field of requests."""
 
 check_allowed_receivers = partial(
     check_allowed_references,
     lambda r: r.type.receiver_can_be_none,
     lambda r: r.type.allowed_receiver_ref_types,
 )
-"""Check function specific for the ``receiver`` field of requests."""
+"""Check function specific for the `receiver` field of requests."""
 
 check_allowed_topics = partial(
     check_allowed_references,
     lambda r: r.type.topic_can_be_none,
     lambda r: r.type.allowed_topic_ref_types,
 )
-"""Check function specific for the ``topic`` field of requests."""
+"""Check function specific for the `topic` field of requests."""
 
 
 check_allowed_reviewers = partial(
@@ -45,7 +45,7 @@ check_allowed_reviewers = partial(
     lambda r: r.type.reviewers_can_be_none(),
     lambda r: r.type.allowed_reviewers_ref_types(),
 )
-"""Check function specific for the ``re`` field of requests."""
+"""Check function specific for the `re` field of requests."""
 
 
 MultiEntityReferenceField = partial(

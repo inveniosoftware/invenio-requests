@@ -40,8 +40,9 @@ class RequestFileEndpointLink(EndpointLink):
                  to the context (vars) should alleviate that, but it is outside
                  of scope of this PR.
 
-        :param obj: api.RequestFile
-        :param vars: dict
+        Args:
+            obj: api.RequestFile
+            vars: dict
         """
         vars.update({"id": obj.model.record_id, "key": obj.key})
 

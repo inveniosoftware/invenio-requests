@@ -16,8 +16,11 @@ from ..proxies import current_events_service
 def _get_user_id_from_entity(entity_field):
     """Extract user ID from an entity field (expanded or non-expanded).
 
-    :param entity_field: Entity dictionary that may contain user ID
-    :returns: User ID string or None
+    Args:
+        entity_field: Entity dictionary that may contain user ID
+
+    Returns:
+        User ID string or None
 
     Examples:
         Non-expanded: {"user": "1"} -> "1"

@@ -120,7 +120,7 @@ def test_delete_non_comment(
 def test_cannot_change_event_type(
     identity_simple, events_service_data, example_request
 ):
-    # The `update`` service method can't be used to change the type
+    # The `update` service method can't be used to change the type
     events_service = current_requests.request_events_service
     comment = events_service_data["comment"]
 

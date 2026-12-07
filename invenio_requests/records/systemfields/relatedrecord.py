@@ -38,7 +38,7 @@ class AttrProxy:
         """Get a record shim.
 
         The object shim is used for accessing attributes where we want the
-        the proxied record's system field to be invoked. E.g. ``request.type``.
+        the proxied record's system field to be invoked. E.g. `request.type`.
         """
         if self._record_shim is None:
             self._record_shim = self._record_cls(self._data)

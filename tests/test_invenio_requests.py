@@ -31,7 +31,7 @@ def test_init():
 
 
 def test_exception_to_string():
-    """Test if ``str(exception)`` actually gives us a string."""
+    """Test if `str(exception)` actually gives us a string."""
     exception = RequestEventPermissionError(
         description=_("You do not have permission to update this comment.")
     )

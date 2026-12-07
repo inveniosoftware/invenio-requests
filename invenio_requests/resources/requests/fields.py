@@ -10,8 +10,8 @@ from marshmallow import fields
 class ReferenceString(fields.Field):
     """Field for serializing reference querystring parameters into reference dicts.
 
-    Reference querystring parameters are of the shape ``"TYPE:ID"``, which are
-    deserialized into reference dicts of the shape ``{"TYPE": "ID"}``.
+    Reference querystring parameters are of the shape `"TYPE:ID"`, which are
+    deserialized into reference dicts of the shape `{"TYPE": "ID"}`.
     """
 
     #: Default error messages.

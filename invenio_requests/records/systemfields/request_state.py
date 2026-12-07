@@ -1,7 +1,7 @@
 # SPDX-FileCopyrightText: 2021-2022 TU Wien.
 # SPDX-License-Identifier: MIT
 
-"""Systemfield for calculating the ``is_open`` property of a request."""
+"""Systemfield for calculating the `is_open` property of a request."""
 
 from invenio_records_resources.records.systemfields.calculated import CalculatedField
 

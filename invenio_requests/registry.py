@@ -5,20 +5,20 @@
 """Type registry for looking up registered types per id.
 
 The interface requires that the registered type have at least the property
-``type_id`` defined:
+`type_id` defined:
 
-.. code-block:: python
-
-    class MyType(BaseType):
-        type_id = "my-id"
+```python
+class MyType(BaseType):
+    type_id = "my-id"
+```
 
 Afterwards you can lookup types:
 
-.. code-block:: python
-
-    registry.lookup("my-id")
-    for t in registry:
-        # do something
+```python
+registry.lookup("my-id")
+for t in registry:
+    # do something
+```
 """
 
 

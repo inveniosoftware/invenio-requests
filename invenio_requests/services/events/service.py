@@ -78,11 +78,12 @@ class RequestEventsService(RecordService):
     ):
         """Create a request event (top-level or reply).
 
-        :param request_id: Identifier of the request (data-layer id).
-        :param identity: Identity of user creating the event.
-        :param dict data: Input data according to the data schema.
-        :param event_type: The type of event to create.
-        :param parent_id: Optional parent event ID for replies.
+        Args:
+            request_id: Identifier of the request (data-layer id).
+            identity: Identity of user creating the event.
+            data (dict): Input data according to the data schema.
+            event_type: The type of event to create.
+            parent_id: Optional parent event ID for replies.
         """
         request = self._get_request(request_id)
         self.require_permission(
@@ -556,11 +557,14 @@ class RequestEventsService(RecordService):
     ):
         """Get paginated replies for a specific comment.
 
-        :param identity: Identity of user.
-        :param parent_id: ID of the parent comment.
-        :param params: Query parameters (page, size, sort, etc.).
-        :param search_preference: Search preference.
-        :returns: Paginated list of reply events.
+        Args:
+            identity: Identity of user.
+            parent_id: ID of the parent comment.
+            params: Query parameters (page, size, sort, etc.).
+            search_preference: Search preference.
+
+        Returns:
+            Paginated list of reply events.
         """
         params = params or {}
         params.setdefault("sort", "oldest")
