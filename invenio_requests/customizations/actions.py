@@ -34,7 +34,8 @@ class RequestAction:
         This checks if a given state transition for a request is allowed or
         not.
 
-        :return: True if the action can be executed, False otherwise.
+        Returns:
+            True if the action can be executed, False otherwise.
         """
         if self.status_from is None:
             return self.request.status is None
@@ -44,8 +45,9 @@ class RequestAction:
     def execute(self, identity, uow):
         """Execute the request action.
 
-        :param identity: The identity of the executor.
-        :param data: The passed input to the action.
+        Args:
+            identity: The identity of the executor.
+            data: The passed input to the action.
         """
         self.request.status = self.status_to
         if self.log_event:
@@ -63,8 +65,11 @@ class RequestActions:
     def get_action(cls, request, action_name):
         """Get the action registered under the given name.
 
-        :param action_name: The registered name of the action.
-        :return: The action registered under the given name.
+        Args:
+            action_name: The registered name of the action.
+
+        Returns:
+            The action registered under the given name.
         """
         try:
             return request.type.available_actions[action_name](request)

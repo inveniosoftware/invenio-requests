@@ -2,7 +2,7 @@
 # SPDX-FileCopyrightText: 2025-2026 Graz University of Technology.
 # SPDX-License-Identifier: MIT
 
-"""Systemfield for calculating the ``is_expired`` property of a request."""
+"""Systemfield for calculating the `is_expired` property of a request."""
 
 from datetime import datetime, timezone
 
@@ -18,7 +18,7 @@ class ExpiredStateCalculatedField(CalculatedField):
         super().__init__(key=key, use_cache=False)
 
     def calculate(self, record):
-        """Calculate the ``is_expired`` property of the request."""
+        """Calculate the `is_expired` property of the request."""
         expires_at = getattr(record, self.key)
 
         # if 'expires_at' is not set, that means it doesn't expire

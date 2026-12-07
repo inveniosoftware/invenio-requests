@@ -13,8 +13,9 @@ class ActionError(Exception):
     def __init__(self, action, reason):
         """Constructor.
 
-        :param action: The name of the action in question.
-        :param reason: Description of what went wrong.
+        Args:
+            action: The name of the action in question.
+            reason: Description of what went wrong.
         """
         self.action = action
         self.reason = reason
@@ -30,7 +31,8 @@ class NoSuchActionError(ActionError):
     def __init__(self, action, reason=None):
         """Constructor.
 
-        :param action: The name of the action.
+        Args:
+            action: The name of the action.
         """
         reason = reason or "No such action available"
         super().__init__(action, reason)
@@ -42,7 +44,8 @@ class CannotExecuteActionError(ActionError):
     def __init__(self, action, reason=None):
         """Constructor.
 
-        :param action: The name of the action.
+        Args:
+            action: The name of the action.
         """
         reason = reason or "Could not execute the action"
         super().__init__(action, reason)
@@ -54,7 +57,8 @@ class RequestLockedError(PermissionDeniedError):
     def __init__(self, description=None):
         """Constructor.
 
-        :param message: The message to display.
+        Args:
+            message: The message to display.
         """
         self._description = description or _("The request is locked.")
 
@@ -74,7 +78,8 @@ class RequestEventPermissionError(PermissionDeniedError):
     def __init__(self, description=None):
         """Constructor.
 
-        :param message: The message to display.
+        Args:
+            message: The message to display.
         """
         self._description = description or _("Permission denied.")
 
@@ -94,8 +99,9 @@ class ChildrenNotSupportedError(Exception):
     def __init__(self, event_type, message=None):
         """Constructor.
 
-        :param event_type: The event type that doesn't support children.
-        :param message: Optional custom error message.
+        Args:
+            event_type: The event type that doesn't support children.
+            message: Optional custom error message.
         """
         self.event_type = event_type
         self.message = message or _(
@@ -110,7 +116,8 @@ class NestedChildrenNotAllowedError(Exception):
     def __init__(self, message=None):
         """Constructor.
 
-        :param message: Optional custom error message.
+        Args:
+            message: Optional custom error message.
         """
         self.message = message or _(
             (

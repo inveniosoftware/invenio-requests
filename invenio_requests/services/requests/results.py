@@ -107,8 +107,11 @@ class RequestItem(RecordItem):
         it checks for performance reasons, it is not embedded in the `to_dict`
         method.
 
-        :params actions: list of action strings
-        :returns dict:
+        Args:
+            actions: list of action strings
+
+        Returns:
+            dict
         """
         return {
             f"can_{action}": self._service.check_permission(
@@ -134,10 +137,11 @@ class RequestList(RecordList):
     ):
         """Constructor.
 
-        :params service: a service instance
-        :params identity: an identity that performed the service request
-        :params results: the search results
-        :params params: dictionary of the query parameters
+        Args:
+            service: a service instance
+            identity: an identity that performed the service request
+            results: the search results
+            params: dictionary of the query parameters
         """
         self._identity = identity
         self._results = results

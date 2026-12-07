@@ -101,23 +101,23 @@ class RequestType:
     """
 
     creator_can_be_none = True
-    """Determines if the ``created_by`` reference accepts ``None``.
-    In case of ``None`` the creator will be ``System``."""
+    """Determines if the `created_by` reference accepts `None`.
+    In case of `None` the creator will be `System`."""
 
     receiver_can_be_none = False
-    """Determines if the ``receiver`` reference accepts ``None``."""
+    """Determines if the `receiver` reference accepts `None`."""
 
     topic_can_be_none = True
-    """Determines if the ``topic`` reference accepts ``None``."""
+    """Determines if the `topic` reference accepts `None`."""
 
     files_can_be_none = True
-    """Determines if the ``files`` reference accepts ``None``."""
+    """Determines if the `files` reference accepts `None`."""
 
     allowed_creator_ref_types = ["user"]
-    """A list of allowed TYPE keys for ``created_by`` reference dicts."""
+    """A list of allowed TYPE keys for `created_by` reference dicts."""
 
     allowed_receiver_ref_types = ["user"]
-    """A list of allowed TYPE keys for ``receiver`` reference dicts."""
+    """A list of allowed TYPE keys for `receiver` reference dicts."""
 
     @classmethod
     def allowed_reviewers_ref_types(cls):
@@ -137,13 +137,13 @@ class RequestType:
         return current_app.config.get("REQUESTS_LOCKING_ENABLED", False)
 
     allowed_topic_ref_types = []
-    """A list of allowed TYPE keys for ``topic`` reference dicts."""
+    """A list of allowed TYPE keys for `topic` reference dicts."""
 
     resolve_topic_needs = False
     """Whether to resolve needs for the topic entity."""
 
     allowed_files_ref_types = ["enabled"]
-    """A list of allowed TYPE keys for ``files`` reference dicts."""
+    """A list of allowed TYPE keys for `files` reference dicts."""
 
     payload_schema = None
     payload_schema_cls = None
@@ -151,12 +151,12 @@ class RequestType:
 
     Define it as a dictionary of fields mapping:
 
-    .. code-block:: python
-
-        payload_schema = {
-            "content": fields.String(),
-            # ...
-        }
+    ```python
+    payload_schema = {
+        "content": fields.String(),
+        # ...
+    }
+    ```
     """
 
     comment_notification_builder = CommentRequestEventCreateNotificationBuilder

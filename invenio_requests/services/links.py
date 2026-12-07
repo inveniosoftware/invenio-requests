@@ -158,8 +158,9 @@ class ActionsEndpointLinks:
     def expand(self, obj, context):
         """Expand the endpoints.
 
-        :param obj: Request
-        :param context: dict of context data
+        Args:
+            obj: Request
+            context: dict of context data
         """
         links = {}
         request = obj

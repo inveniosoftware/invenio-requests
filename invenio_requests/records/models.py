@@ -83,10 +83,10 @@ class SequenceMixin:
 
     Usage:
 
-    .. code-block:: python
-
-        class MySequence(db.Model, SequenceMixin):
-            __table_name__ = "mycounter"
+    ```python
+    class MySequence(db.Model, SequenceMixin):
+        __table_name__ = "mycounter"
+    ```
     """
 
     @declared_attr
@@ -126,7 +126,8 @@ class SequenceMixin:
 
         Note: this function is for PostgreSQL compatibility.
 
-        :param val: The value to be set.
+        Args:
+            val: The value to be set.
         """
         if db.engine.dialect.name == "postgresql":  # pragma: no cover
             db.session.execute(
@@ -139,7 +140,8 @@ class SequenceMixin:
     def insert(cls, val):
         """Insert a record identifier.
 
-        :param val: The value to insert.
+        Args:
+            val: The value to insert.
         """
         with db.session.begin_nested():
             obj = cls(value=val)

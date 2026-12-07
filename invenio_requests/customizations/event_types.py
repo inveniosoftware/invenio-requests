@@ -59,19 +59,19 @@ class EventType:
 
     Define it as a dictionary of fields mapping or callable that returns a dictionary:
 
-    .. code-block:: python
+    ```python
+    payload_schema = {
+        "content": fields.String(),
+        # ...
+    }
 
-        payload_schema = {
+    # or a callable
+    def payload_schema():
+        return {
             "content": fields.String(),
             # ...
         }
-
-        # or a callable
-        def payload_schema():
-            return {
-                "content": fields.String(),
-                # ...
-            }
+    ```
     """
 
     payload_required = False
