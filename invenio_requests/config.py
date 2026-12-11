@@ -142,6 +142,13 @@ REQUESTS_REVIEWERS_MAX_NUMBER = 15
 REQUESTS_LOCKING_ENABLED = False
 """Enable locking/unlocking for request conversations."""
 
+REQUESTS_DECLINE_COMMENT_REQUIRED = False
+"""Require a non-blank comment when declining a request.
+
+Request types can still set ``comment_required`` on their own decline action,
+which takes precedence over this setting.
+"""
+
 REQUESTS_COMMENT_PREVIEW_LIMIT = 5
 """Number of most recent child comments to inline in parent's search index.
 
