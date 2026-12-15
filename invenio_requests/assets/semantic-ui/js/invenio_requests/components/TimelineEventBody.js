@@ -119,6 +119,17 @@ TimelineEventBodyRender.propTypes = {
   files: PropTypes.array,
 };
 
+/**
+ * Turn plain text into HTML that shows the same text.
+ *
+ * For example, `<b>hi</b>` becomes `&lt;b&gt;hi&lt;/b&gt;`.
+ */
+const escapeHtml = (text) => {
+  const container = document.createElement("div");
+  container.textContent = text;
+  return container.innerHTML;
+};
+
 const timelineEventBodyContainerDefaultPropPayload = {};
 const TimelineEventBodyContainer = ({
   payload = timelineEventBodyContainerDefaultPropPayload,
@@ -207,8 +218,12 @@ const TimelineEventBodyContainer = ({
 
   const onQuoteClick = useCallback(() => {
     if (!selectionRange || !quoteReply) return;
-    const selectionString = selectionRange.toString();
-    quoteReply(selectionString);
+    // The selection is plain text, but quoteReply() puts its argument into the
+    // editor as HTML. Without escaping, a comment that shows the text
+    // "<img src=x onerror=...>" would become a real tag in the reply editor.
+    const selectedText = selectionRange.toString();
+    const selectedHtml = escapeHtml(selectedText);
+    quoteReply(selectedHtml);
     window.getSelection().removeAllRanges();
   }, [selectionRange, quoteReply]);
 
