@@ -8,6 +8,10 @@
 Changes
 =======
 
+Version v14.1.2 (released 2026-12-15)
+
+- fix(permissions): chase leftover permissions with `SameAs()`
+
 Version v14.1.1 (released 2026-08-27)
 
 - i18n: pulled translations

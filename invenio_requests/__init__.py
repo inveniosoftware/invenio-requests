@@ -18,7 +18,7 @@ from .proxies import (
     current_requests_service,
 )
 
-__version__ = "14.1.1"
+__version__ = "14.1.2"
 
 __all__ = (
     "__version__",
