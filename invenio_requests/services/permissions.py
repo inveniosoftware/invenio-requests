@@ -129,7 +129,7 @@ class PermissionPolicy(RecordPermissionPolicy):
     can_unused = [AnyUser()]
 
     # Manage (Upload/Delete) files: Same as creating comments on the request.
-    can_manage_files = can_create_comment
+    can_manage_files = SameAs("can_create_comment")
 
     # Read (View/Download) files: Same permission as viewing the request and its timeline.
-    can_read_files = can_read
+    can_read_files = SameAs("can_read")
