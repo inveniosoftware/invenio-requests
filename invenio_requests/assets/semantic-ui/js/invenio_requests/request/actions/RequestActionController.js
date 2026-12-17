@@ -57,6 +57,7 @@ export class RequestActionController extends Component {
     return (
       <RequestActionContext.Provider
         value={{
+          request: request,
           modalOpen: modalOpen,
           toggleModal: this.toggleActionModal,
           linkExtractor: this.linkExtractor,

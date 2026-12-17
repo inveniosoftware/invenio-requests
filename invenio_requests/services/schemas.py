@@ -120,10 +120,23 @@ class RequestSchema(BaseRecordSchema):
         timezone=timezone.utc, format="iso", dump_only=True
     )
 
+    comment_required_actions = fields.Method(
+        "get_comment_required_actions", dump_only=True
+    )
+
     class Meta:
         """Schema meta."""
 
         unknown = RAISE
+
+    def get_comment_required_actions(self, obj):
+        """Names of the actions that can only be executed with a comment."""
+        available_actions = getattr(getattr(obj, "type", None), "available_actions", {})
+        return [
+            name
+            for name, action_cls in available_actions.items()
+            if getattr(action_cls(obj), "comment_required", False)
+        ]
 
 
 class GenericRequestSchema(RequestSchema):

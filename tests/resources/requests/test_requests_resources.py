@@ -162,6 +162,7 @@ def test_simple_request_flow(app, client_logged_as, headers, example_request):
         "reviewers": [],
         "last_reply": None,
         "last_activity_at": example_request.updated.replace(tzinfo=tz.utc).isoformat(),
+        "comment_required_actions": [],
     }
     assert_api_response(response, 200, expected_data)
 
