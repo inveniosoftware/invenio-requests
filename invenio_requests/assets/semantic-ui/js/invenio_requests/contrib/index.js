@@ -22,6 +22,7 @@ import {
   LabelTypeRecordDeletion,
   LabelTypeFileModification,
   LabelTypeQuotaIncrease,
+  LabelTypeOwnershipTransfer,
 } from "@js/invenio_requests/contrib";
 import {
   RequestAcceptButton,
@@ -56,6 +57,7 @@ export const defaultContribComponents = {
   [`RequestTypeLabel.layout.record-deletion`]: LabelTypeRecordDeletion,
   [`RequestTypeLabel.layout.file-modification`]: LabelTypeFileModification,
   [`RequestTypeLabel.layout.quota-increase`]: LabelTypeQuotaIncrease,
+  [`RequestTypeLabel.layout.ownership-transfer`]: LabelTypeOwnershipTransfer,
   [`RequestStatusLabel.layout.submitted`]: LabelStatusSubmit,
   [`RequestStatusLabel.layout.deleted`]: LabelStatusDelete,
   [`RequestStatusLabel.layout.accepted`]: LabelStatusAccept,
