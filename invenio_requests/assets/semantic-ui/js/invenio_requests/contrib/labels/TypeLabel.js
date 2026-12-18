@@ -78,3 +78,9 @@ export const LabelTypeQuotaIncrease = (props) => (
     {i18next.t("Quota increase")}
   </Label>
 );
+
+export const LabelTypeOwnershipTransfer = (props) => (
+  <Label horizontal className="primary theme-secondary" size="small">
+    {i18next.t("Ownership transfer")}
+  </Label>
+);
