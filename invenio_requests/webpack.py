@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2016-2021 CERN.
+# SPDX-FileCopyrightText: 2016-2026 CERN.
 # SPDX-FileCopyrightText: 2026 KTH Royal Institute of Technology.
 # SPDX-License-Identifier: MIT
 
@@ -32,7 +32,6 @@ requests = WebpackThemeBundle(
                 "axios": "^1.7.7",
                 "lodash": "^4.17.15",
                 "luxon": "^1.21.1",
-                "path": "^0.12.7",
                 "prop-types": "^15.7.2",
                 "qs": "^6.9.1",
                 "react": "^18.2.1",
