@@ -191,10 +191,12 @@ class RequestMetadata extends Component {
               {this.isResourceDeleted(expandedCreatedBy) ? (
                 <DeletedResource details={expandedCreatedBy} />
               ) : (
-                <EntityDetails
-                  userData={request.created_by}
-                  details={request.expanded?.created_by}
-                />
+                <div id="request-creator" className="flex wrap align-items-center">
+                  <EntityDetails
+                    userData={request.created_by}
+                    details={request.expanded?.created_by}
+                  />
+                </div>
               )}
               <Divider />
             </>
