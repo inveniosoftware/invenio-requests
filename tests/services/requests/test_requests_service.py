@@ -6,6 +6,7 @@
 
 import pytest
 from invenio_records_resources.services.errors import PermissionDeniedError
+from marshmallow import ValidationError
 
 from invenio_requests.customizations.event_types import CommentEventType
 from invenio_requests.records.api import Request, RequestEvent, RequestEventFormat
@@ -140,6 +141,51 @@ def test_update_request(app, identity_simple, submit_request, requests_service):
 
     request_dict = request.to_dict()
     assert "Zim boum ba" == request_dict["title"]
+
+
+@pytest.mark.parametrize("field", ["receiver", "topic"])
+@pytest.mark.parametrize("submitted", [False, True])
+def test_update_receiver_and_topic_not_allowed(
+    app,
+    identity_simple,
+    user1,
+    create_request,
+    submit_request,
+    requests_service,
+    field,
+    submitted,
+):
+    """The receiver and topic cannot be changed once the request is created."""
+    request = (submit_request if submitted else create_request)(identity_simple)
+    before = requests_service.read(identity_simple, request.id).to_dict()
+    new_value = {"user": str(user1.id)}
+    assert before[field] != new_value
+
+    with pytest.raises(ValidationError) as exc:
+        requests_service.update(
+            identity_simple, request.id, {"title": "New title", field: new_value}
+        )
+    assert field in exc.value.normalized_messages()
+
+    after = requests_service.read(identity_simple, request.id).to_dict()
+    assert before["title"] == after["title"]
+    assert before[field] == after[field]
+
+
+def test_update_unchanged_receiver_and_topic(
+    app, identity_simple, create_request, requests_service
+):
+    """Sending back the current receiver and topic is allowed."""
+    request = create_request(identity_simple)
+    before = requests_service.read(identity_simple, request.id).to_dict()
+
+    data = {k: before[k] for k in ("receiver", "topic")}
+    requests_service.update(identity_simple, request.id, {"title": "New title", **data})
+
+    after = requests_service.read(identity_simple, request.id).to_dict()
+    assert "New title" == after["title"]
+    assert before["receiver"] == after["receiver"]
+    assert before["topic"] == after["topic"]
 
 
 def test_search_user_requests(
