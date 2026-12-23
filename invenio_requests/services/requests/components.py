@@ -50,8 +50,16 @@ class RequestDataComponent(DataComponent):
 
     def update(self, identity, data=None, record=None, **kwargs):
         """Update an existing record (request)."""
+        # The receiver and topic are immutable by design: they can only be set when
+        # creating the request. Do NOT make them updatable, create a new request instead.
+        for field in ("receiver", "topic"):
+            if field in data and data[field] != record.get(field):
+                raise ValidationError(
+                    _("This field cannot be changed."), field_name=field
+                )
+
         if record.status == "created":
-            keys = ("title", "description", "payload", "receiver", "topic")
+            keys = ("title", "description", "payload")
         else:
             keys = ("title", "description")
         if current_app.config["REQUESTS_LOCKING_ENABLED"]:

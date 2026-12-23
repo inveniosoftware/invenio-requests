@@ -213,6 +213,32 @@ def test_simple_request_flow(app, client_logged_as, headers, example_request):
     assert_api_response(response, 200, expected_data)
 
 
+def test_update_receiver_not_allowed(app, client_logged_as, headers, example_request):
+    """Changing the receiver returns a validation error."""
+    client = client_logged_as("user1@example.org")
+    url = f"/requests/{example_request.id}"
+    before = client.get(url, headers=headers).json
+
+    response = client.put(
+        url, headers=headers, json={"title": "New title", "receiver": {"user": "1"}}
+    )
+    assert 400 == response.status_code
+    assert ["receiver"] == [e["field"] for e in response.json["errors"]]
+
+    after = client.get(url, headers=headers).json
+    assert before["title"] == after["title"]
+    assert before["receiver"] == after["receiver"]
+
+    # Unchanged values are accepted
+    response = client.put(
+        url,
+        headers=headers,
+        json={"title": "New title", "receiver": before["receiver"]},
+    )
+    assert 200 == response.status_code
+    assert "New title" == response.json["title"]
+
+
 def test_lock_request_enabled(
     app, client_logged_as, headers, request_with_locking_enabled, monkeypatch
 ):
