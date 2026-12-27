@@ -16,6 +16,7 @@ from invenio_records_resources.services.base.config import (
     FromConfigSearchOptions,
     SearchOptionsMixin,
 )
+from invenio_records_resources.services.records.params import FilterParam
 
 from invenio_requests.services.requests import facets
 
@@ -52,12 +53,23 @@ def _is_action_available(request, context):
 class RequestSearchOptions(SearchOptions, SearchOptionsMixin):
     """Search options."""
 
-    params_interpreters_cls = SearchOptions.params_interpreters_cls + [
-        ReferenceFilterParam.factory(param="created_by", field="created_by"),
-        ReferenceFilterParam.factory(param="receiver", field="receiver"),
-        ReferenceFilterParam.factory(param="topic", field="topic"),
-        IsOpenParam.factory("is_open"),
-    ]
+    # ``type`` and ``status`` have to be applied before ``FacetsParam``:
+    # values selected through the ``facets`` parameter are added to
+    # ``params`` by ``FacetsParam`` itself and must not be consumed here.
+    params_interpreters_cls = (
+        SearchOptions.params_interpreters_cls[:-1]
+        + [
+            FilterParam.factory(param="type", field="type"),
+            FilterParam.factory(param="status", field="status"),
+        ]
+        + SearchOptions.params_interpreters_cls[-1:]
+        + [
+            ReferenceFilterParam.factory(param="created_by", field="created_by"),
+            ReferenceFilterParam.factory(param="receiver", field="receiver"),
+            ReferenceFilterParam.factory(param="topic", field="topic"),
+            IsOpenParam.factory("is_open"),
+        ]
+    )
 
     facets = {
         "type": facets.type,

@@ -9,6 +9,13 @@ from invenio_records_resources.services.errors import PermissionDeniedError
 
 from invenio_requests.customizations.event_types import CommentEventType
 from invenio_requests.records.api import Request, RequestEvent, RequestEventFormat
+from tests.mock_module.request_type import FakeRequestType
+
+
+class OtherFakeRequestType(FakeRequestType):
+    """Second request type used to exercise filtering on ``type``."""
+
+    type_id = "other-fake-request"
 
 
 def test_submit_request(app, identity_simple, submit_request, request_events_service):
@@ -178,6 +185,44 @@ def test_search_user_requests(
     ]["hits"]
 
     assert str(request_id) not in [h["id"] for h in hits]
+
+
+def test_search_filters_by_type_and_status(
+    app,
+    identity_simple,
+    user2,
+    create_request,
+    submit_request,
+    requests_service,
+):
+    requests_service.request_type_registry.register_type(OtherFakeRequestType())
+
+    created_request = create_request(identity_simple)
+    submitted_request = submit_request(identity_simple)
+    other_request = requests_service.create(
+        identity_simple,
+        {"title": "Other request"},
+        OtherFakeRequestType,
+        receiver=user2.user,
+    )._request
+    Request.index.refresh()
+
+    def search_ids(**kwargs):
+        results = requests_service.search(identity_simple, **kwargs)
+        return {hit["id"] for hit in results.hits}
+
+    created_id = str(created_request.id)
+    submitted_id = str(submitted_request.id)
+    other_id = str(other_request.id)
+
+    assert search_ids() >= {created_id, submitted_id, other_id}
+    assert search_ids(type="base-request") == {created_id, submitted_id}
+    assert search_ids(type="other-fake-request") == {other_id}
+    assert search_ids(status="created") == {created_id, other_id}
+    assert search_ids(status="submitted") == {submitted_id}
+    assert search_ids(status="accepted") == set()
+    assert search_ids(type="base-request", status="submitted") == {submitted_id}
+    assert search_ids(type="other-fake-request", status="submitted") == set()
 
 
 def test_lock_request(
