@@ -41,7 +41,7 @@ class RequestSchema(BaseRecordSchema):
     # load and dump
     type = fields.String()
     title = utils_fields.SanitizedUnicode(dump_default="")
-    description = utils_fields.SanitizedUnicode()
+    description = utils_fields.SanitizedHTML()
 
     # Dump-only
     number = fields.String(dump_only=True)
