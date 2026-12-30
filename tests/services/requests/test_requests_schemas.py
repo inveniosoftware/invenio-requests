@@ -44,3 +44,18 @@ def test_load_additional_field(app, identity_simple, submit_request, requests_se
     # This might seem surprising, but it's a side-effect of pre-load cleaning.
     # That the data above is {}, is the most important part.
     assert [] == errors
+
+
+def test_description_sanitized(app, identity_simple, submit_request, requests_service):
+    """The request description is sanitized as HTML on load."""
+    request = submit_request(identity_simple)
+    schema = requests_service._wrap_schema(request.type.marshmallow_schema())
+
+    data, errors = schema.load(
+        {"description": "<script>alert(1)</script><b>ok</b>"},
+        context={"identity": identity_simple, "record": request},
+    )
+
+    assert [] == errors
+    assert "<script>" not in data["description"]
+    assert "<b>ok</b>" in data["description"]
