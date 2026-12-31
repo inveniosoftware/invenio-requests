@@ -10,6 +10,7 @@ import {
   setDraftComment,
 } from "../../timelineCommentEditor/draftStorage";
 import { i18next } from "@translations/invenio_requests/i18next";
+import { getReplyPage } from "./pagination.js";
 
 export const SET_LOADING = "timelineReplies/SET_LOADING";
 export const SET_TOTAL_HITS = "timelineReplies/SET_TOTAL_HITS";
@@ -134,7 +135,7 @@ export const setInitialReplies = (parentRequestEvent, focusEvent) => {
 };
 
 export const fetchRepliesPage = (parentRequestEvent, page) => {
-  return async (dispatch, _, config) => {
+  return async (dispatch, getState, config) => {
     const { size: pageSize } = config.defaultReplyQueryParams;
 
     dispatch({
@@ -144,28 +145,19 @@ export const fetchRepliesPage = (parentRequestEvent, page) => {
 
     try {
       const api = config.requestEventsApi(parentRequestEvent.links);
-      const response = await api.getReplies({
-        size: pageSize,
-        page,
-        sort: "newest",
-      });
+      const { commentStatuses, commentRepliesData } = getState().timelineReplies;
+      const { id } = parentRequestEvent;
+      // Page zero contains replies submitted locally after the initial preview.
+      const localCount = commentRepliesData[id][0]?.length || 0;
+      const previewTotal = commentStatuses[id].totalHits - localCount;
+      const hits = await getReplyPage(api, previewTotal, page, pageSize);
 
       dispatch({
         type: SET_PAGE,
         payload: {
-          parentRequestEventId: parentRequestEvent.id,
-          // `hits` is ordered newest-to-oldest, which is correct for the pagination order.
-          // But we need to insert the comments oldest-to-newest in the UI.
-          hits: response.data.hits.hits.toReversed(),
+          parentRequestEventId: id,
+          hits,
           page,
-        },
-      });
-
-      dispatch({
-        type: SET_TOTAL_HITS,
-        payload: {
-          parentRequestEventId: parentRequestEvent.id,
-          totalHits: response.data.hits.total,
         },
       });
 
