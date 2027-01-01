@@ -55,18 +55,6 @@ const newStateWithUpdate = (timelineState, updatedComment) => {
   return newTimelineState;
 };
 
-const newStateWithDelete = (timelineState, deletedCommentId) => {
-  return newStateWithUpdate(timelineState, {
-    id: deletedCommentId,
-    type: "L",
-    payload: {
-      content: "comment was deleted",
-      format: "html",
-      event: "comment_deleted",
-    },
-  });
-};
-
 const appendToLastOrNewPage = (timelineState, hit, pageSize) => {
   const lastPage = Math.max(...timelineState.pageNumbers);
   const lastPageSize = timelineState.hits[lastPage].length;
@@ -147,10 +135,9 @@ export const timelineReducer = (state = initialState, action) => {
         ...state,
         warning: action.payload.warning,
       };
+    case PARENT_DELETED_COMMENT:
     case PARENT_UPDATED_COMMENT:
       return newStateWithUpdate(state, action.payload.updatedComment);
-    case PARENT_DELETED_COMMENT:
-      return newStateWithDelete(state, action.payload.deletedCommentId);
     case PARENT_SET_DRAFT_CONTENT:
       return { ...state, commentContent: action.payload.content };
     case PARENT_RESTORE_DRAFT_CONTENT:

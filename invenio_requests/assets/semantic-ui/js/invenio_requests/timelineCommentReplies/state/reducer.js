@@ -94,18 +94,6 @@ const newCommentRepliesWithUpdate = (childComments, updatedComment) => {
   return newChildComments;
 };
 
-const newCommentRepliesWithDelete = (childComments, deletedCommentId) => {
-  return newCommentRepliesWithUpdate(childComments, {
-    id: deletedCommentId,
-    type: "L",
-    payload: {
-      content: "comment was deleted",
-      format: "html",
-      event: "comment_deleted",
-    },
-  });
-};
-
 // Partially update the status for a given parent event, leaving everything else unchanged.
 const newStateWithUpdatedStatus = (state, parentRequestEventId, newStatus) => {
   return {
@@ -242,6 +230,7 @@ export const timelineRepliesReducer = (state = initialState, action) => {
         storedDraftContent: "",
         draftFiles: [],
       });
+    case REPLY_DELETED_COMMENT:
     case REPLY_UPDATED_COMMENT:
       return {
         ...newStateWithUpdatedStatus(state, action.payload.parentRequestEventId, {
@@ -252,19 +241,6 @@ export const timelineRepliesReducer = (state = initialState, action) => {
           [action.payload.parentRequestEventId]: newCommentRepliesWithUpdate(
             selectCommentReplies(state, action.payload.parentRequestEventId),
             action.payload.updatedComment
-          ),
-        },
-      };
-    case REPLY_DELETED_COMMENT:
-      return {
-        ...newStateWithUpdatedStatus(state, action.payload.parentRequestEventId, {
-          submitting: false,
-        }),
-        commentRepliesData: {
-          ...state.commentRepliesData,
-          [action.payload.parentRequestEventId]: newCommentRepliesWithDelete(
-            selectCommentReplies(state, action.payload.parentRequestEventId),
-            action.payload.deletedCommentId
           ),
         },
       };

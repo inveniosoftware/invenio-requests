@@ -198,9 +198,13 @@ class TimelineCommentEvent extends Component {
                 <Feed.Summary>
                   <b>{userName}</b>
                   <Feed.Date>
-                    {i18next.t("commented {{commentTime}}", {
-                      commentTime: toRelativeTime(event.created, i18next.language),
-                    })}
+                    {commentHasBeenDeleted
+                      ? i18next.t("comment deleted {{deletionTime}}", {
+                          deletionTime: toRelativeTime(event.updated, i18next.language),
+                        })
+                      : i18next.t("commented {{commentTime}}", {
+                          commentTime: toRelativeTime(event.created, i18next.language),
+                        })}
                   </Feed.Date>
                 </Feed.Summary>
 
