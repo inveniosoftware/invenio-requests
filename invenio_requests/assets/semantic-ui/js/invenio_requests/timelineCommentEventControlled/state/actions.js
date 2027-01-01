@@ -65,6 +65,17 @@ export const deleteComment = ({
       type: successEvent,
       payload: {
         deletedCommentId: requestEventData.id,
+        updatedComment: {
+          id: requestEventData.id,
+          type: "L",
+          // DELETE returns 204. Use the response time until the next timeline fetch.
+          updated: new Date(response.headers?.date || Date.now()).toISOString(),
+          payload: {
+            content: "comment was deleted",
+            format: "html",
+            event: "comment_deleted",
+          },
+        },
         parentRequestEventId,
       },
     });
